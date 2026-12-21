@@ -11,7 +11,7 @@ export const AllScopes: readonly string[] = [
   "write_builds",
   "read_clusters",
   "write_clusters",
-  "read_events",
+  "read_audit_events",
   "read_job_env",
   "read_pipeline_templates",
   "write_pipeline_templates",
