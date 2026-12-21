@@ -2,6 +2,22 @@ import * as assert from "node:assert/strict";
 import { AllScopes, ReadOnlyScopes, resolveScopesFromConfig } from "../api/oauth/scopes";
 
 describe("resolveScopesFromConfig", () => {
+  for (const preset of [undefined, "all", "read-only"]) {
+    it(`should request the supported audit scope for preset '${preset ?? "default"}'`, () => {
+      const result = resolveScopesFromConfig({ preset });
+      assert.ok(result.includes("read_audit_events"));
+      assert.ok(!result.includes("read_events"));
+    });
+  }
+
+  it("should accept the supported custom audit scope and reject the obsolete scope", () => {
+    const result = resolveScopesFromConfig({
+      preset: "custom",
+      customScopes: ["read_user", "read_audit_events", "read_events"],
+    });
+    assert.deepEqual(result, ["read_user", "read_audit_events"]);
+  });
+
   it("preset 'all' returns the full list", () => {
     const result = resolveScopesFromConfig({ preset: "all" });
     assert.deepEqual(result, [...AllScopes]);
